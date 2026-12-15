@@ -84,6 +84,7 @@ Archivo: `src/styles/tokens.css`.
 
 **Fuentes** (Google Fonts, cargadas en `Base.astro` con `display=swap`):
 - Anton: display. Título del hero, títulos de sección, titulares de proyecto y botones grandes.
+- Sacramento: solo para la firma "Adriel" del hero (token `--font-sign`).
 - Montserrat 400, 600 y 700: texto, subtítulo, navegación, formularios y etiquetas.
 - Pila de respaldo: Anton → Impact → "Arial Narrow" → sans-serif. Montserrat → "Helvetica Neue" → Arial → sans-serif.
 
@@ -254,7 +255,7 @@ Pantalla completa con animaciones de texto y movimiento (referencia de estilo: l
 
 **Scroll**
 - El hero mide 200svh (180svh en móvil) y su contenido queda fijo (`sticky`) mientras se recorre.
-- El avatar se encoge hasta quedar dentro de una tarjeta centrada (`--surface` con borde lima tenue, esquinas de 20 px), las filas siguen pasando por detrás, el texto inferior, la tarjeta de servicios y los íconos se desvanecen, y al final aparece la firma "Adriel" en Caveat lima, revelada de izquierda a derecha.
+- El avatar se encoge hasta quedar dentro de una tarjeta centrada (`--surface` con borde lima tenue, esquinas de 20 px), las filas siguen pasando por detrás, el texto inferior, la tarjeta de servicios y los íconos se desvanecen, y al final aparece la firma "Adriel" en Sacramento (fuente de firma legible, trazo engrosado) en lima: el nombre se escribe de izquierda a derecha y al final se dibuja una rúbrica debajo.
 - Después del hero sigue la tira lima (`Marquee.astro`).
 
 **Móvil (< 760 px)**

@@ -178,7 +178,12 @@ const topo = contours();
       }
     </div>
 
-    <p class="sign" aria-hidden="true"><span>Adriel</span></p>
+    <div class="sign" aria-hidden="true">
+      <span class="sign-text">Adriel</span>
+      <svg class="sign-line" viewBox="0 0 520 70" fill="none">
+        <path d="M34 50C120 62 236 58 330 44C392 35 446 24 500 8" pathLength="1"></path>
+      </svg>
+    </div>
 
     <div class="intro-text">
       <p class="label">Adriel Albino Tasayco</p>
@@ -482,19 +487,45 @@ const topo = contours();
     top: 76%;
     z-index: 4;
     translate: -50% -50%;
-    rotate: -8deg;
-    font-family: var(--font-hand);
-    font-size: clamp(96px, 12vw, 190px);
-    line-height: 1;
+    rotate: -7deg;
     color: var(--lime);
     pointer-events: none;
+    filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.55));
+    /* El nombre se escribe en el primer 75 % del avance; la rúbrica se dibuja al final. */
+    --w: calc(min(1, var(--sig) * 1.35) * 115%);
+    --u: max(0, calc((var(--sig) - 0.62) / 0.38));
   }
 
-  .sign span {
+  .sign-text {
     display: block;
-    padding: 0 0.15em;
-    clip-path: inset(-20% calc((1 - var(--sig)) * 100%) -20% 0);
-    text-shadow: 0 6px 30px rgba(0, 0, 0, 0.45);
+    padding: 0 0.12em;
+    font-family: var(--font-sign);
+    font-size: clamp(120px, 14vw, 230px);
+    line-height: 1.1;
+    white-space: nowrap;
+    /* engrosa un poco el trazo fino de la fuente para que se lea a distancia */
+    -webkit-text-stroke: 0.014em currentColor;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--w) - 15%), transparent var(--w));
+    mask-image: linear-gradient(90deg, #000 calc(var(--w) - 15%), transparent var(--w));
+  }
+
+  .sign-line {
+    position: absolute;
+    left: 6%;
+    right: -4%;
+    bottom: 2%;
+    width: 98%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .sign-line path {
+    stroke: currentColor;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--u));
+    vector-effect: non-scaling-stroke;
   }
 
   /* ---------- Texto inferior y tarjeta ---------- */
