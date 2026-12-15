@@ -125,7 +125,7 @@ const rubrica = swoosh();
     </feComponentTransfer>
   </filter>
   <!-- Textura de plumón para la firma: bordes irregulares y vetas de tinta seca -->
-  <filter id="hero-felt" x="-5%" y="-20%" width="110%" height="140%">
+  <filter id="hero-felt" x="-10%" y="-30%" width="120%" height="160%">
     <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"></feTurbulence>
     <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
     <feTurbulence type="fractalNoise" baseFrequency="0.03 0.8" numOctaves="2" seed="11" result="s"></feTurbulence>
@@ -521,14 +521,14 @@ const rubrica = swoosh();
   }
 
   /* ---------- Firma ---------- */
-  /* Va debajo de la tarjeta (--sign-y = borde inferior, lo calcula el script): nunca encima del avatar. */
+  /* Va encima del avatar, sobre la parte baja de la tarjeta. Posición y tamaño salen de la tarjeta (los calcula el script). */
   .sign {
     position: absolute;
-    left: 50%;
+    left: var(--sign-x, 50%);
     top: var(--sign-y, 72%);
     z-index: 4;
-    translate: -50% 0;
-    rotate: -4deg;
+    translate: -50% -50%;
+    rotate: -6deg;
     color: var(--lime);
     pointer-events: none;
     filter: url(#hero-felt) drop-shadow(0 6px 18px rgba(0, 0, 0, 0.5));
@@ -541,10 +541,11 @@ const rubrica = swoosh();
 
   .sign-text {
     display: block;
-    padding: 0.08em 0.16em 0;
+    /* Relleno amplio: la máscara recorta todo lo que sale de la caja, y la "l" y la "A" sobresalen arriba y a los lados. */
+    padding: 0.32em 0.4em 0.18em;
     font-family: var(--font-sign);
-    font-size: clamp(124px, 13.5vw, 214px);
-    line-height: 0.95;
+    font-size: var(--sign-fs, clamp(124px, 13.5vw, 214px));
+    line-height: 1;
     letter-spacing: 0.01em;
     white-space: nowrap;
     /* trazo de plumón: algo más grueso que la fuente original, sin que las letras se junten */
@@ -556,9 +557,9 @@ const rubrica = swoosh();
   /* La rúbrica cruza por debajo del nombre, a la altura de las letras bajas. */
   .sign-line {
     position: absolute;
-    left: -12%;
-    top: 64%;
-    width: 128%;
+    left: 9%;
+    top: 66%;
+    width: 94%;
     height: auto;
     overflow: visible;
   }
@@ -815,15 +816,17 @@ const rubrica = swoosh();
       hero.style.setProperty('--fig-h', `${figH}px`);
 
       // Tarjeta final a la que se reduce el avatar al hacer scroll
-      // Se sube un poco para dejar abajo el espacio de la firma, que nunca debe tocar el avatar.
       const cw = mobile ? vw * 0.82 : Math.min(vw * 0.34, 500);
-      const ch = mobile ? vh * 0.48 : Math.min(vh * 0.56, 560);
-      const cardTop = (vh - ch) / 2 - vh * (mobile ? 0.07 : 0.08);
+      const ch = mobile ? vh * 0.5 : Math.min(vh * 0.62, 600);
+      const cardTop = (vh - ch) / 2;
       const cardBottom = cardTop + ch;
       const figW = (figH * 1217) / 1293;
       const scale = Math.min(1, (ch * 0.94) / figH, (cw * 0.98) / figW);
       const figBottomY = vh - figBottom;
-      hero.style.setProperty('--sign-y', `${cardBottom.toFixed(1)}px`);
+      // Firma sobre el avatar: centrada en la parte baja de la tarjeta y del ancho de la tarjeta.
+      hero.style.setProperty('--sign-x', `${(vw / 2).toFixed(1)}px`);
+      hero.style.setProperty('--sign-y', `${(cardTop + ch * 0.85).toFixed(1)}px`);
+      hero.style.setProperty('--sign-fs', `${(cw * 0.42).toFixed(1)}px`);
       return { cl: (vw - cw) / 2, ct: cardTop, cb: vh - cardBottom, fy: cardBottom - figBottomY, fs: 1 - scale };
     };
 
