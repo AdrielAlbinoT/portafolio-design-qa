@@ -44,7 +44,6 @@ src/
   components/
     Nav.astro
     Hero.astro
-    HeroImage.astro
     About.astro
     Skills.astro
     Experience.astro
@@ -233,28 +232,36 @@ Cada mancha usa `radial-gradient(circle, color 0%, transparent 68–70%)`.
 
 ---
 
-## 9. Hero (`Hero.astro` y `HeroImage.astro`)
+## 9. Hero (`Hero.astro`) — rediseño con animaciones de texto y movimiento
 
-Dos columnas en LG y XL (texto 1–6, imagen 7–12). En MD y XS se apilan: texto y luego imagen.
+Pantalla completa con animaciones de texto y movimiento (referencia de estilo: landonorris.com, adaptada a la marca). La barra flotante no cambia. Todo en vanilla JS y CSS, sin librerías.
 
-**Texto**
-- Título principal: "PORTAFOLIO" y debajo "CREATIVO" (dos líneas), en Anton, color `--fg`. Tamaño según la escala de la sección 4. Es el protagonista de la página, con el nombre como subtítulo.
-- Debajo del hero va una tira lima (`Marquee.astro`) con "PORTAFOLIO" y un punto separador, en texto `--lime-ink`, que corre de derecha a izquierda; el hero se centra verticalmente en el alto de la pantalla.
-- Sobre el título van chips de solo lectura con borde `--line` (UI/UX, QA Testing, Branding, Graphic Design, Social Media). Sin saludo.
-- Descripción (una sola frase): "Diseño experiencias digitales claras y probadas, donde la usabilidad y la estética conectan con las personas."
-- Botones: "Ver proyectos" (enlace a `#proyectos`, fondo `--lime`, texto `--lime-ink`) y "Sobre mí" (enlace a `#sobre-mi`, contorno de 1px en `--line`, texto `--fg`).
-- Fila de tres datos, con número en Anton `--lime`:
-  - "4" — productos UI/UX
-  - "3" — identidades de marca
-  - "5" — áreas creativas
+**Entrada**
+- La primera vez por sesión (`sessionStorage`) se muestra una pantalla `--lime` con el isotipo en negro que entra girando; a los 1,15 s la pantalla se recoge hacia arriba (`clip-path`). En las visitas siguientes de la sesión solo se ve la animación corta del texto.
+- Las letras de las filas gigantes suben una por una (escalonadas 45 ms); el avatar sube con fundido, los íconos aparecen con rebote y el texto inferior y la tarjeta entran después.
+- Un script en línea decide antes de pintar (`data-hero-anim` en `<html>`: `intro` o `quick`). Sin JS o con `prefers-reduced-motion` no hay entrada ni animaciones y todo se ve estático.
 
-**Imagen del hero (`HeroImage.astro`)**
-- Un solo cuadro vacío que marca dónde va la imagen del hero. No lleva apps flotantes ni capturas.
-- Contenedor 1:1 con `max-width: 620px`. En LG ocupa unos 560px. En MD se centra con 70vw. En XS, relación 4:3 con 92vw.
-- Borde punteado de 2px en `--lime`, fondo `--surface`, y el texto centrado: "Espacio para imagen del hero", con la nota "Reemplazar por la composición final del hero".
-- Animación de flotado suave del avatar (solo translateY), desactivada con `prefers-reduced-motion`.
-- Alrededor del avatar flotan 8 cuadros 3D con logos de herramientas (Figma, Claude, Photoshop, Linear, ChatGPT, Illustrator, Rive, Miro). Cada uno flota a su ritmo, se desplaza con el cursor por profundidad y brilla en lima al acercarse. Figma, Photoshop, Illustrator, ChatGPT y Linear usan las imágenes de `portafolio-imagenes/logos-tools` (recortadas a `src/assets/tools/`, servidas en WebP); Claude, Rive y Miro usan glifos de `simple-icons` (devDependency). Sin brillos blancos y con inclinación leve; el resplandor al acercar el cursor es blanco y ligero. [PENDIENTE: imágenes de Claude, Rive y Miro] En móvil solo se muestran 5.
-- Imagen: `src/assets/hero/avatar-adriel.webp`, servida en WebP por `astro:assets` con anchos de 480, 768 y 1024. Carga `eager`.
+**Composición**
+- Fondo: curvas de nivel (topográficas) en SVG generadas en el build, en blanco al 9 %, con un leve desplazamiento por el cursor.
+- Detrás del avatar, dos filas gigantes en Anton: "PORTAFOLIO" en `--lime` y "CREATIVO" en `--fg`, separadas por una estrella de 4 puntas. Corren en sentidos opuestos de forma continua y además se desplazan con el scroll. El `h1` real es invisible ("Portafolio creativo de Adriel Albino Tasayco"); las filas son `aria-hidden`.
+- Avatar centrado y apoyado en la base de la pantalla (86 % del alto en escritorio). Alrededor, 5 íconos de herramientas (Figma, Claude, Photoshop, ChatGPT, Illustrator) que flotan y se desplazan con el cursor según su profundidad.
+- Abajo a la izquierda: "Adriel Albino Tasayco" (label lima), la descripción y los botones "Ver proyectos" y "Sobre mí".
+- Abajo a la derecha: tarjeta "Servicios" con contador (01 / 05) y el servicio que rota cada 2,2 s con un giro vertical (UI/UX, QA Testing, Branding, Graphic Design, Social Media); abajo, "Diseño + QA" en lima. La lista completa existe para lectores de pantalla.
+
+**Cursor (solo puntero fino)**
+- Un foco circular de unos 300 px ilumina en `--lime` las curvas de nivel bajo el cursor.
+- Sobre el avatar, un círculo de unos 150 px muestra su versión "wireframe": bordes en lima sobre fondo oscuro (filtro SVG de detección de bordes).
+
+**Scroll**
+- El hero mide 200svh (180svh en móvil) y su contenido queda fijo (`sticky`) mientras se recorre.
+- El avatar se encoge hasta quedar dentro de una tarjeta centrada (`--surface` con borde lima tenue, esquinas de 20 px), las filas siguen pasando por detrás, el texto inferior, la tarjeta de servicios y los íconos se desvanecen, y al final aparece la firma "Adriel" en Caveat lima, revelada de izquierda a derecha.
+- Después del hero sigue la tira lima (`Marquee.astro`).
+
+**Móvil (< 760 px)**
+- Filas a 24vw arriba, avatar sobre el bloque de texto inferior (con degradado hacia el fondo) y botones a todo el ancho. Sin íconos ni tarjeta de servicios.
+
+**Imagen**
+- `src/assets/hero/avatar-adriel.webp`, servida en WebP con anchos de 480, 768 y 1024. Carga `eager` y `fetchpriority="high"`.
 
 ---
 
@@ -568,7 +575,7 @@ Criterios:
 2. Configurar `tokens.css`, `global.css` y `Base.astro`, con las fuentes.
 3. Crear `content/config.ts` y los archivos de proyectos y experiencia con el contenido de este documento.
 4. Construir `SmokeBg` y `Nav` con sus comportamientos.
-5. Construir `Hero` y `HeroImage`, con el avatar flotante.
+5. Construir `Hero`, con el avatar, las filas de texto y las animaciones.
 6. Construir `About` y `Experience`.
 7. Construir `Qa` (QA + IA): comparación Figma vs. implementado y flujo de 3 pasos con logos.
 8. Construir `Projects`, `ProjectCard` y `ProjectDialog`, con filtro, diálogo y marcadores de mockup.
