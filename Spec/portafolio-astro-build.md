@@ -84,7 +84,7 @@ Archivo: `src/styles/tokens.css`.
 
 **Fuentes** (Google Fonts, cargadas en `Base.astro` con `display=swap`):
 - Anton: display. Título del hero, títulos de sección, titulares de proyecto y botones grandes.
-- Sacramento: solo para la firma "Adriel" del hero (token `--font-sign`).
+- Hurricane: solo para la firma "Adriel" del hero (token `--font-sign`).
 - Montserrat 400, 600 y 700: texto, subtítulo, navegación, formularios y etiquetas.
 - Pila de respaldo: Anton → Impact → "Arial Narrow" → sans-serif. Montserrat → "Helvetica Neue" → Arial → sans-serif.
 
@@ -255,7 +255,7 @@ Pantalla completa con animaciones de texto y movimiento (referencia de estilo: l
 
 **Scroll**
 - El hero mide 200svh (180svh en móvil) y su contenido queda fijo (`sticky`) mientras se recorre.
-- El avatar se encoge hasta quedar dentro de una tarjeta centrada (`--surface` con borde lima tenue, esquinas de 20 px), las filas siguen pasando por detrás, el texto inferior, la tarjeta de servicios y los íconos se desvanecen, y al final aparece la firma "Adriel" en Sacramento (fuente de firma legible, trazo engrosado) en lima: el nombre se escribe de izquierda a derecha y al final se dibuja una rúbrica debajo.
+- El avatar se encoge hasta quedar dentro de una tarjeta centrada (`--surface` con borde lima tenue, esquinas de 20 px), las filas siguen pasando por detrás, el texto inferior, la tarjeta de servicios y los íconos se desvanecen, y al final aparece la firma "Adriel" en lima, estilo plumón: fuente Hurricane con trazo algo engrosado y textura de tinta (filtro SVG `#hero-felt`). El nombre se escribe de izquierda a derecha y al final se dibuja una rúbrica que se afina en las puntas y cruza por debajo. La firma va siempre debajo de la tarjeta (el script calcula su borde inferior), nunca encima del avatar, y es invisible hasta que empieza a escribirse.
 - Después del hero sigue la tira lima (`Marquee.astro`).
 
 **Móvil (< 760 px)**
