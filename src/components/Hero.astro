@@ -14,12 +14,16 @@ const rows = [
 const copies = Array.from({ length: 4 });
 
 // Íconos alrededor del avatar. l / t / s en % del ancho del avatar; depth = desplazamiento con el cursor.
-const layout: Record<string, { s: number; l: number; t: number; depth: number; dur: number; delay: number; extra?: boolean }> = {
+const layout: Record<string, { s: number; l: number; t: number; depth: number; dur: number; delay: number; extra?: boolean; wide?: boolean }> = {
   figma: { s: 13, l: -14, t: 14, depth: 18, dur: 7, delay: -1 },
   claude: { s: 14, l: 96, t: 6, depth: 24, dur: 8, delay: -4 },
   photoshop: { s: 10.5, l: -22, t: 50, depth: 12, dur: 6, delay: -2, extra: true },
   chatgpt: { s: 11, l: 104, t: 40, depth: 16, dur: 7.5, delay: -3 },
-  illustrator: { s: 9.5, l: 100, t: 74, depth: 10, dur: 6.5, delay: -5, extra: true },
+  illustrator: { s: 9.5, l: 102, t: 61, depth: 10, dur: 6.5, delay: -5, extra: true },
+  // wide: se ven solo en pantallas anchas (>= 1200 px), donde hay espacio a los lados del avatar
+  linear: { s: 9, l: -38, t: 30, depth: 20, dur: 8.5, delay: -6, wide: true },
+  miro: { s: 9, l: -40, t: 55, depth: 9, dur: 7, delay: -2.5, wide: true },
+  rive: { s: 8.5, l: 124, t: 20, depth: 13, dur: 8, delay: -7, wide: true },
 };
 const tiles = base.filter((t) => layout[t.id]).map((t) => ({ ...t, ...layout[t.id] }));
 
@@ -199,7 +203,7 @@ const rubrica = swoosh();
       {
         tiles.map((t) => (
           <div
-            class:list={['t', { extra: t.extra }]}
+            class:list={['t', { extra: t.extra, wide: t.wide }]}
             style={`--s:${t.s};--l:${t.l}%;--tp:${t.t}%;--depth:${t.depth};--dur:${t.dur}s;--delay:${t.delay}s;--c:${t.bg}`}
           >
             <div class="tile">
@@ -748,6 +752,12 @@ const rubrica = swoosh();
   }
 
   /* ---------- Responsive ---------- */
+  @media (max-width: 1199px) {
+    .t.wide {
+      display: none;
+    }
+  }
+
   @media (max-width: 759px) {
     .hero {
       height: 180svh;

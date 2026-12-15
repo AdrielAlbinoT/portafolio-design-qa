@@ -245,7 +245,7 @@ Pantalla completa con animaciones de texto y movimiento (referencia de estilo: l
 **Composición**
 - Fondo: curvas de nivel (topográficas) en SVG generadas en el build, en blanco al 9 %, con un leve desplazamiento por el cursor.
 - Detrás del avatar, dos filas gigantes en Anton: "PORTAFOLIO" en `--lime` y "CREATIVO" en `--fg`, separadas por una estrella de 4 puntas. Corren en sentidos opuestos de forma continua y además se desplazan con el scroll. El `h1` real es invisible ("Portafolio creativo de Adriel Albino Tasayco"); las filas son `aria-hidden`.
-- Avatar centrado y apoyado en la base de la pantalla (86 % del alto en escritorio). Alrededor, 5 íconos de herramientas (Figma, Claude, Photoshop, ChatGPT, Illustrator) que flotan y se desplazan con el cursor según su profundidad.
+- Avatar centrado y apoyado en la base de la pantalla (86 % del alto en escritorio). Alrededor, 8 íconos de herramientas que flotan y se desplazan con el cursor según su profundidad: a la izquierda Figma, Linear, Photoshop y Miro; a la derecha Claude, Rive, ChatGPT e Illustrator. Linear, Rive y Miro solo se ven desde 1200 px (antes no hay espacio a los lados del avatar), así que entre 760 y 1199 px se ven 5. Ningún ícono toca el texto de abajo, la tarjeta de servicios ni la barra.
 - Abajo a la izquierda: "Adriel Albino Tasayco" (label lima), la descripción y los botones "Ver proyectos" y "Sobre mí".
 - Abajo a la derecha: tarjeta "Servicios" con contador (01 / 05) y el servicio que rota cada 2,2 s con un giro vertical (UI/UX, QA Testing, Branding, Graphic Design, Social Media); abajo, "Diseño + QA" en lima. La lista completa existe para lectores de pantalla.
 
