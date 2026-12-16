@@ -205,8 +205,8 @@ const loop = [0, 1];
     --sr: 0px;
     position: relative;
     display: grid;
-    /* el avatar se achica en pantallas bajas para no tapar la frase */
-    grid-template-columns: minmax(0, 1fr) minmax(0, min(500px, 38vw, max(260px, clamp(700px, 100svh - 32px, 900px) - 470px))) minmax(0, 1fr);
+    /* ancho del avatar calculado para que el panel quepa en la pantalla sin que nada se toque */
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(500px, 36vw, max(300px, (min(100svh - 32px, 900px) - 388px) * 0.94))) minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto auto;
     min-height: clamp(700px, calc(100svh - 32px), 900px);
     border-radius: clamp(20px, 2.4vw, 32px);
@@ -261,14 +261,14 @@ const loop = [0, 1];
     grid-column: 1 / -1;
     grid-row: 1;
     justify-self: center;
-    padding-top: clamp(104px, 11vw, 156px);
+    padding-top: clamp(84px, 7vw, 100px);
     text-align: center;
   }
 
   .big {
     display: grid;
     font-family: var(--font-display);
-    font-size: clamp(54px, 7vw, 112px);
+    font-size: clamp(50px, 6vw, 96px);
     font-weight: 400;
     line-height: 0.9;
     letter-spacing: -0.005em;
@@ -321,7 +321,7 @@ const loop = [0, 1];
     display: block;
     padding: 0.3em 0.4em 0.16em;
     font-family: var(--font-sign);
-    font-size: clamp(66px, 6.6vw, 108px);
+    font-size: clamp(58px, 5.6vw, 90px);
     line-height: 1;
     white-space: nowrap;
     -webkit-text-stroke: 0.011em currentColor;
@@ -367,7 +367,7 @@ const loop = [0, 1];
     z-index: 3;
     grid-row: 2;
     align-self: center;
-    margin-bottom: clamp(48px, 6vw, 96px);
+    margin-bottom: clamp(24px, 3vw, 48px);
     display: grid;
     justify-items: center;
     gap: 10px;
@@ -456,9 +456,9 @@ const loop = [0, 1];
     position: relative;
     z-index: 2;
     grid-column: 2;
-    grid-row: 2 / 4;
+    grid-row: 2; /* termina justo encima de la franja: ni los logos ni el botón lo tapan */
     align-self: end;
-    margin-top: clamp(-80px, -5vw, -24px);
+    margin-top: 14px;
     overflow: hidden;
     pointer-events: none;
   }
@@ -468,8 +468,8 @@ const loop = [0, 1];
     width: 100%;
     height: auto;
     transform: translate3d(0, calc((1 - var(--fp)) * 34%), 0);
-    -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
   }
 
   /* ---------- Franja de herramientas ---------- */
@@ -633,9 +633,9 @@ const loop = [0, 1];
 
     .figure {
       grid-column: 1 / -1;
-      grid-row: 4 / 6;
+      grid-row: 4;
       justify-self: center;
-      width: min(78vw, 380px);
+      width: min(86vw, 420px);
       margin-top: 24px;
     }
 

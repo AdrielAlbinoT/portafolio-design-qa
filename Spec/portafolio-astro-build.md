@@ -468,9 +468,9 @@ Color de caso (franja de 6px, nunca de fondo de texto): InvenSys verde, Festiva 
 - Resplandor lima que sube desde el borde inferior de la página, detrás de un panel `--surface` con esquinas redondeadas y una pestaña curva en el centro del borde superior.
 - Curvas de nivel de fondo que se iluminan en lima bajo el cursor (solo con mouse).
 - Frase grande en Anton: "Hagamos **algo** / que se **note**." (las palabras en negrita, en lima). Al entrar el footer, cada palabra sube desde abajo y encima se escribe la firma "Adriel" (Hurricane con textura de plumón y rúbrica).
-- Avatar de Adriel al centro, que sube desde abajo a medida que el footer entra en pantalla, con el borde inferior difuminado. Su tamaño depende del alto del panel, para no tapar la frase.
+- Avatar de Adriel al centro, que sube desde abajo a medida que el footer entra en pantalla, con el borde inferior apenas difuminado. Termina justo encima de la franja de herramientas: ni los logos ni el botón lo tapan. Su ancho (hasta 500 px) se calcula con el alto de la pantalla para que el panel quepa entero y el avatar no toque la frase.
 - Columna izquierda "Secciones" (Inicio, Sobre mí, Experiencia, Proyectos, QA y Contacto en lima) y columna derecha "Sígueme" (Behance, Instagram, WhatsApp, Correo). Las dos columnas quedan centradas verticalmente entre sí y separadas de la franja de herramientas. Enlaces en Anton en mayúsculas; al pasar el cursor el texto sube y entra una copia en lima.
-- Franja que se desplaza sin parar con las herramientas (ícono en gris + nombre), pasando detrás del avatar.
+- Franja que se desplaza sin parar con las herramientas (ícono en gris + nombre), debajo del avatar.
 - Botón lima "Escríbeme por WhatsApp ↗" al centro de la barra inferior, debajo del avatar (nunca le tapa la cara): abre `wa.me` con el mensaje inicial en una pestaña nueva. En celular va debajo de los enlaces.
 - Barra inferior: "© 2026 Adriel Albino Tasayco. Todos los derechos reservados." a la izquierda, el botón de WhatsApp al centro y "Volver arriba ↑" a la derecha. En celular va debajo del avatar.
 - Con "reducir movimiento" todo aparece quieto y la franja no se mueve.
