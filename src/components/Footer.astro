@@ -12,7 +12,6 @@ const pages = [
   { href: '#experiencia', label: 'Experiencia' },
   { href: '#proyectos', label: 'Proyectos' },
   { href: '#qa', label: 'QA' },
-  { href: '#contacto', label: 'Contacto', lime: true },
 ];
 
 const follow = [
@@ -40,7 +39,8 @@ const rubrica = swoosh();
 const loop = [0, 1];
 ---
 
-<footer class="footer" aria-labelledby="foot-title" data-footer>
+<!-- El footer es también la sección de contacto: "Contacto" y "Hablemos" de la barra llevan aquí. -->
+<footer class="footer" id="contacto" aria-labelledby="foot-title" data-footer>
   <svg width="0" height="0" class="defs" aria-hidden="true">
     <!-- Textura de plumón para la firma (igual que en el hero) -->
     <filter id="foot-felt" x="-10%" y="-30%" width="120%" height="160%">
@@ -101,7 +101,7 @@ const loop = [0, 1];
         {
           pages.map((l, i) => (
             <li style={`--i:${i}`}>
-              <a href={l.href} class:list={['roll', { lime: l.lime }]}>
+              <a href={l.href} class="roll">
                 <span class="roll-in">
                   <span>{l.label}</span>
                   <span aria-hidden="true">{l.label}</span>
@@ -206,7 +206,7 @@ const loop = [0, 1];
     position: relative;
     display: grid;
     /* ancho del avatar calculado para que el panel quepa en la pantalla sin que nada se toque */
-    grid-template-columns: minmax(0, 1fr) minmax(0, min(500px, 36vw, max(300px, (min(100svh - 32px, 900px) - 388px) * 0.94))) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(500px, 36vw, max(270px, (min(100svh - 32px, 900px) - 424px) * 0.94))) minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto auto;
     min-height: clamp(700px, calc(100svh - 32px), 900px);
     border-radius: clamp(20px, 2.4vw, 32px);
@@ -418,10 +418,6 @@ const loop = [0, 1];
     color: var(--fg);
   }
 
-  .roll.lime {
-    color: var(--lime);
-  }
-
   .roll-in {
     display: grid;
     height: 1.3em;
@@ -435,10 +431,6 @@ const loop = [0, 1];
 
   .roll-in > span + span {
     color: var(--lime);
-  }
-
-  .roll.lime .roll-in > span + span {
-    color: var(--fg);
   }
 
   @media (hover: hover) {
@@ -458,7 +450,7 @@ const loop = [0, 1];
     grid-column: 2;
     grid-row: 2; /* termina justo encima de la franja: ni los logos ni el botón lo tapan */
     align-self: end;
-    margin-top: 14px;
+    margin-block: 26px clamp(18px, 2vw, 28px);
     overflow: hidden;
     pointer-events: none;
   }
@@ -468,8 +460,6 @@ const loop = [0, 1];
     width: 100%;
     height: auto;
     transform: translate3d(0, calc((1 - var(--fp)) * 34%), 0);
-    -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
   }
 
   /* ---------- Franja de herramientas ---------- */
@@ -636,7 +626,7 @@ const loop = [0, 1];
       grid-row: 4;
       justify-self: center;
       width: min(86vw, 420px);
-      margin-top: 24px;
+      margin-block: 28px 20px;
     }
 
     .marquee {

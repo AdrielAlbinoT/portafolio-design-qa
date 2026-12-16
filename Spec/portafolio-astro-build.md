@@ -51,7 +51,6 @@ src/
     Projects.astro
     ProjectCard.astro
     ProjectDialog.astro
-    Contact.astro
     Footer.astro
     SmokeBg.astro
   content/
@@ -162,7 +161,7 @@ Usar `grid-template-columns: repeat(12, minmax(0, 1fr))` donde haga falta. Usar 
 - Meta viewport con `viewport-fit=cover`.
 - Open Graph con título, descripción e imagen de la composición del hero.
 - Favicon en `public/favicon.png` (y `apple-touch-icon.png`): isotipo circular de Adriel en blanco dentro de un círculo negro, legible en modo claro y oscuro.
-- Renderiza `SmokeBg`, `Nav` y el `<main>` con las secciones en este orden: Hero, tira lima, Sobre mí, Experiencia, Proyectos, QA, Contacto. Después `Footer`.
+- Renderiza `SmokeBg`, `Nav` y el `<main>` con las secciones en este orden: Hero, tira lima, Sobre mí, Experiencia, Proyectos, QA. Después `Footer`, que también es la sección de contacto (`id="contacto"`).
 
 ---
 
@@ -179,7 +178,7 @@ Usar `grid-template-columns: repeat(12, minmax(0, 1fr))` donde haga falta. Usar 
 
 **Contenido en MD y más**
 - Izquierda: "ADRIEL" en Anton, enlace a `#inicio`.
-- Centro: Inicio, Sobre mí, Experiencia, Proyectos, QA, Contacto.
+- Centro: Inicio, Sobre mí, Experiencia, Proyectos, QA, Contacto. "Contacto" y el botón "Hablemos" llevan al footer.
 - Derecha: botón "Hablemos" en fondo `--lime` con texto `--lime-ink`, enlace a `#contacto`.
 
 **Contenido en XS y SM**
@@ -460,16 +459,16 @@ Color de caso (franja de 6px, nunca de fondo de texto): InvenSys verde, Festiva 
 
 ---
 
-## 14. Contacto (`Contact.astro`) y pie (`Footer.astro`)
+## 14. Contacto y pie (`Footer.astro`)
 
-**Diseño actual:** "Contacto" y "Escríbeme" se fusionaron en una sola sección. Columna izquierda: título "Trabajemos juntos", subtítulo "Si tienes una idea, una marca o un proyecto en mente, cuéntamelo." y los datos (correo, WhatsApp, Behance, Instagram) con íconos de copiar y abrir junto al valor, sin botón "Escríbeme". Columna derecha: una tarjeta "Escríbeme por WhatsApp" con un botón `--lime` "Abrir WhatsApp" que lleva a `https://wa.me/51955003641` con un mensaje inicial ya escrito, en una pestaña nueva. Ya no hay formulario ni `.env`. El pie se rediseñó (ver "Footer actual" abajo). Los datos de contacto y el enlace de WhatsApp viven en `src/data/contact.ts`, compartido con el footer. [PENDIENTE: tiempo de respuesta, que se quitó junto con el botón]
+**Diseño actual:** la sección Contacto (`Contact.astro`) se eliminó porque repetía lo del footer. El footer es ahora la sección de contacto (`id="contacto"`): botón de WhatsApp con el mensaje inicial y enlaces a Behance, Instagram, WhatsApp y correo. Ya no hay formulario, `.env` ni botones de copiar. Los datos de contacto y el enlace de WhatsApp viven en `src/data/contact.ts`. [PENDIENTE: tiempo de respuesta]
 
 ### Footer actual (inspirado en el footer de landonorris.com)
 - Resplandor lima que sube desde el borde inferior de la página, detrás de un panel `--surface` con esquinas redondeadas y una pestaña curva en el centro del borde superior.
 - Curvas de nivel de fondo que se iluminan en lima bajo el cursor (solo con mouse).
 - Frase grande en Anton: "Hagamos **algo** / que se **note**." (las palabras en negrita, en lima). Al entrar el footer, cada palabra sube desde abajo y encima se escribe la firma "Adriel" (Hurricane con textura de plumón y rúbrica).
-- Avatar de Adriel al centro, que sube desde abajo a medida que el footer entra en pantalla, con el borde inferior apenas difuminado. Termina justo encima de la franja de herramientas: ni los logos ni el botón lo tapan. Su ancho (hasta 500 px) se calcula con el alto de la pantalla para que el panel quepa entero y el avatar no toque la frase.
-- Columna izquierda "Secciones" (Inicio, Sobre mí, Experiencia, Proyectos, QA y Contacto en lima) y columna derecha "Sígueme" (Behance, Instagram, WhatsApp, Correo). Las dos columnas quedan centradas verticalmente entre sí y separadas de la franja de herramientas. Enlaces en Anton en mayúsculas; al pasar el cursor el texto sube y entra una copia en lima.
+- Avatar de Adriel al centro, que sube desde abajo a medida que el footer entra en pantalla, entero y sin difuminado, con aire arriba y abajo. Termina por encima de la franja de herramientas: ni los logos ni el botón lo tapan. Su ancho (hasta 500 px) se calcula con el alto de la pantalla para que el panel quepa entero y el avatar no toque la frase.
+- Columna izquierda "Secciones" (Inicio, Sobre mí, Experiencia, Proyectos y QA) y columna derecha "Sígueme" (Behance, Instagram, WhatsApp, Correo). Las dos columnas quedan centradas verticalmente entre sí y separadas de la franja de herramientas. Enlaces en Anton en mayúsculas; al pasar el cursor el texto sube y entra una copia en lima.
 - Franja que se desplaza sin parar con las herramientas (ícono en gris + nombre), debajo del avatar.
 - Botón lima "Escríbeme por WhatsApp ↗" al centro de la barra inferior, debajo del avatar (nunca le tapa la cara): abre `wa.me` con el mensaje inicial en una pestaña nueva. En celular va debajo de los enlaces.
 - Barra inferior: "© 2026 Adriel Albino Tasayco. Todos los derechos reservados." a la izquierda, el botón de WhatsApp al centro y "Volver arriba ↑" a la derecha. En celular va debajo del avatar.
@@ -602,7 +601,7 @@ Criterios:
 6. Construir `About` y `Experience`.
 7. Construir `Projects`, `ProjectCard` y `ProjectDialog`, con filtro, diálogo y marcadores de mockup.
 8. Construir `Qa` (QA + IA): tira horizontal con la comparación Figma vs. implementado, los 3 pasos con logos y la frase final.
-9. Construir `Contact` (con el botón de WhatsApp) y `Footer`.
+9. Construir `Footer`, que hace de sección de contacto (con el botón de WhatsApp).
 10. Revisar responsive en todos los anchos de la sección 17.
 11. Revisar accesibilidad y rendimiento de las secciones 16 y 18.
 12. Desplegar en Vercel y configurar la variable de entorno.
