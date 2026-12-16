@@ -1,14 +1,12 @@
 ---
 import { siWhatsapp } from 'simple-icons';
-
-const waText = 'Hola Adriel, vi tu portafolio y me gustaría conversar sobre un proyecto.';
-const waHref = `https://wa.me/51955003641?text=${encodeURIComponent(waText)}`;
+import { waHref, whatsapp, email, socials } from '../data/contact';
 
 const rows = [
-  { label: 'Correo', value: 'adriel.designstudio@gmail.com', copy: true },
-  { label: 'WhatsApp', value: '+51 955 003 641', copy: true },
-  { label: 'Behance', value: 'behance.net/adrielalbino', href: 'https://www.behance.net/adrielalbino' },
-  { label: 'Instagram', value: '@adrieloficial02', href: 'https://www.instagram.com/adrieloficial02/' },
+  { label: 'Correo', value: email, copy: true },
+  { label: 'WhatsApp', value: whatsapp.display, copy: true },
+  { label: socials.behance.label, value: socials.behance.handle, href: socials.behance.href },
+  { label: socials.instagram.label, value: socials.instagram.handle, href: socials.instagram.href },
 ];
 ---
 
@@ -64,7 +62,7 @@ const rows = [
         </svg>
         <span>Abrir WhatsApp</span>
       </a>
-      <p class="note muted">+51 955 003 641 · Se abre en una pestaña nueva</p>
+      <p class="note muted">{whatsapp.display} · Se abre en una pestaña nueva</p>
     </div>
   </div>
 </section>

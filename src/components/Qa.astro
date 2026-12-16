@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets';
 import { siFigma, siPostman, siLinear, siTrello, siClaude, siGooglegemini } from 'simple-icons';
 import chatgptGlyph from '../assets/qa/chatgpt-glyph.webp';
+import { contours, swoosh } from '../lib/drawing';
 
 // ChatGPT no está en simple-icons: se usa el nudo del ícono oficial como máscara (servida en WebP sin pérdida).
 const chatgptMask = await getImage({ src: chatgptGlyph, format: 'webp', width: 80, quality: 100 });
@@ -24,142 +25,296 @@ const L = {
   gemini: { name: 'Gemini', hex: `#${siGooglegemini.hex}`, path: siGooglegemini.path, ai: true },
 } satisfies Record<string, Logo>;
 
-const steps: { n: string; t: string; d: string; logos: Logo[]; ai?: boolean }[] = [
-  { n: '01', t: 'Detectar', d: 'Casos, pruebas manuales y API', logos: [L.figma, L.postman] },
-  { n: '02', t: 'Documentar', d: 'La IA ordena, yo reviso', logos: [L.linear, L.trello, L.claude, L.chatgpt, L.gemini], ai: true },
-  { n: '03', t: 'Verificar', d: 'Regresión tras cada fix', logos: [L.linear] },
+// y = desplazamiento vertical de cada tarjeta (en % del alto de la pantalla), para que queden a distintas alturas.
+const steps: { n: string; t: string; d: string; logos: Logo[]; ai?: boolean; y: number }[] = [
+  { n: '01', t: 'Detectar', d: 'Casos, pruebas manuales y API', logos: [L.figma, L.postman], y: -15 },
+  { n: '02', t: 'Documentar', d: 'La IA ordena, yo reviso', logos: [L.linear, L.trello, L.claude, L.chatgpt, L.gemini], ai: true, y: 13 },
+  { n: '03', t: 'Verificar', d: 'Regresión tras cada fix', logos: [L.linear], y: -6 },
 ];
+
+// Curvas de nivel del fondo (mismo estilo que el hero, otra distribución).
+const topo = contours(
+  [
+    { x: 180, y: 760, rings: 7, r0: 40, step: 40 },
+    { x: 860, y: 140, rings: 8, r0: 36, step: 42 },
+    { x: 1560, y: 640, rings: 9, r0: 50, step: 44 },
+    { x: 2300, y: 260, rings: 7, r0: 44, step: 40 },
+  ],
+  19,
+);
+const rubrica = swoosh();
 ---
 
-<section class="section" id="qa" aria-labelledby="qa-title">
-  <div class="container">
-    <div class="section-head head">
-      <p class="label">QA + IA</p>
-      <h2 class="h-section" id="qa-title">Diseño que llega probado</h2>
-      <p class="sub">
-        Comparo lo diseñado con lo implementado, detecto lo que se rompe y uso IA para trabajar más rápido, revisando cada
-        resultado.
-      </p>
+<section class="qa" id="qa" aria-labelledby="qa-title" data-qa>
+  <div class="pin" data-pin>
+    <div class="topo" aria-hidden="true">
+      <svg viewBox="0 0 2600 900" preserveAspectRatio="xMidYMid slice">
+        {topo.map((d) => <path d={d} />)}
+      </svg>
     </div>
 
-    <figure class="compare">
-      <div class="panels">
-        <div class="panel card">
-          <p class="panel-label">
-            <span class="logo" role="img" aria-label={L.figma.name} title={L.figma.name} style={`--brand:${L.figma.hex}`}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={L.figma.path}></path></svg>
-            </span>
-            Diseño en Figma
-          </p>
-          <!-- .screen mantiene la proporción: se puede reemplazar el mockup por un <Image> real sin tocar el layout. -->
-          <div class="screen" role="img" aria-label="Ilustración esquemática de un formulario tal como se diseñó en Figma">
-            <div class="ui">
-              <span class="bar title-bar"></span>
-              <span class="bar sub-bar"></span>
-              <div class="fields">
-                <span class="field"></span>
-                <span class="field"></span>
-              </div>
-              <span class="btn btn-design"></span>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel card">
-          <p class="panel-label">Implementado</p>
-          <div
-            class="screen"
-            role="img"
-            aria-label="Ilustración esquemática del mismo formulario implementado, con dos diferencias marcadas: 1, el espaciado de los campos; 2, la forma y el color del botón"
-          >
-            <div class="ui">
-              <span class="bar title-bar"></span>
-              <span class="bar sub-bar"></span>
-              <div class="fields fields-impl ann">
-                <span class="field"></span>
-                <span class="field"></span>
-                <span class="pin" aria-hidden="true">1</span>
-              </div>
-              <span class="btn btn-impl ann"><span class="pin" aria-hidden="true">2</span></span>
-            </div>
-          </div>
-        </div>
+    <div class="track" data-track>
+      <div class="item intro" data-item>
+        <p class="label">QA + IA</p>
+        <h2 class="title" id="qa-title">
+          <span>Diseño que</span>
+          <span class="lime">llega probado</span>
+        </h2>
+        <p class="sub">
+          Comparo lo diseñado con lo implementado, detecto lo que se rompe y uso IA para trabajar más rápido, revisando cada
+          resultado.
+        </p>
       </div>
 
-      <figcaption>
-        <ol class="legend">
-          <li><span class="pin" aria-hidden="true">1</span>Espaciado distinto al diseño</li>
-          <li><span class="pin" aria-hidden="true">2</span>Botón con forma y color distintos</li>
-        </ol>
-      </figcaption>
-    </figure>
-
-    <ol class="flow">
-      {
-        steps.map((s, i) => (
-          <>
-            {i > 0 && (
-              <li class="arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </li>
-            )}
-            <li class:list={['card', 'step', { ai: s.ai }]}>
-              <div class="step-top">
-                <span class="num">{s.n}</span>
-                {s.ai && <span class="chip-ia">IA</span>}
+      <figure class="item compare" data-item>
+        <p class="cap"><i class="bar" aria-hidden="true"></i>Figma vs. implementado</p>
+        <div class="panels">
+          <div class="panel card">
+            <p class="panel-label">
+              <span class="logo" role="img" aria-label={L.figma.name} title={L.figma.name} style={`--brand:${L.figma.hex}`}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={L.figma.path}></path></svg>
+              </span>
+              Diseño en Figma
+            </p>
+            <!-- .screen mantiene la proporción: se puede reemplazar el mockup por un <Image> real sin tocar el layout. -->
+            <div class="screen" role="img" aria-label="Ilustración esquemática de un formulario tal como se diseñó en Figma">
+              <div class="ui">
+                <span class="bar-ui title-bar"></span>
+                <span class="bar-ui sub-bar"></span>
+                <div class="fields">
+                  <span class="field"></span>
+                  <span class="field"></span>
+                </div>
+                <span class="btn-ui btn-design"></span>
               </div>
-              <h3>{s.t}</h3>
-              <p>{s.d}</p>
-              <ul class="logos" aria-label={`Herramientas para ${s.t.toLowerCase()}`}>
-                {s.logos.map((l) => (
-                  <li>
-                    <span
-                      class:list={['logo', { 'logo-ai': l.ai }]}
-                      role="img"
-                      aria-label={l.name}
-                      title={l.name}
-                      style={l.mask ? `--brand:${l.hex};--mask:url(${l.mask})` : `--brand:${l.hex}`}
-                    >
-                      {l.path ? (
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                          <path d={l.path} />
-                        </svg>
-                      ) : (
-                        <span class="glyph" aria-hidden="true" />
-                      )}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          </>
-        ))
-      }
-    </ol>
+            </div>
+          </div>
 
-    <p class="ai-line">Uso IA también para explorar ideas, hacer mockups y prototipos con Lovable, y siempre reviso el resultado.</p>
+          <div class="panel card">
+            <p class="panel-label">Implementado</p>
+            <div
+              class="screen"
+              role="img"
+              aria-label="Ilustración esquemática del mismo formulario implementado, con dos diferencias marcadas: 1, el espaciado de los campos; 2, la forma y el color del botón"
+            >
+              <div class="ui">
+                <span class="bar-ui title-bar"></span>
+                <span class="bar-ui sub-bar"></span>
+                <div class="fields fields-impl ann">
+                  <span class="field"></span>
+                  <span class="field"></span>
+                  <span class="pin-n" aria-hidden="true">1</span>
+                </div>
+                <span class="btn-ui btn-impl ann"><span class="pin-n" aria-hidden="true">2</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <figcaption>
+          <ol class="legend">
+            <li><span class="pin-n" aria-hidden="true">1</span>Espaciado distinto al diseño</li>
+            <li><span class="pin-n" aria-hidden="true">2</span>Botón con forma y color distintos</li>
+          </ol>
+        </figcaption>
+      </figure>
+
+      <ol class="steps" aria-label="Cómo trabajo el QA">
+        {
+          steps.map((s) => (
+            <li class:list={['item', 'step', { ai: s.ai }]} data-item style={`--y:${s.y}`}>
+              <i class="bar" aria-hidden="true" />
+              <div class="card step-card">
+                <div class="step-top">
+                  <span class="num">{s.n}</span>
+                  {s.ai && <span class="chip-ia">IA</span>}
+                </div>
+                <h3>{s.t}</h3>
+                <p>{s.d}</p>
+                <ul class="logos" aria-label={`Herramientas para ${s.t.toLowerCase()}`}>
+                  {s.logos.map((l) => (
+                    <li>
+                      <span
+                        class:list={['logo', { 'logo-ai': l.ai }]}
+                        role="img"
+                        aria-label={l.name}
+                        title={l.name}
+                        style={l.mask ? `--brand:${l.hex};--mask:url(${l.mask})` : `--brand:${l.hex}`}
+                      >
+                        {l.path ? (
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d={l.path} />
+                          </svg>
+                        ) : (
+                          <span class="glyph" aria-hidden="true" />
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="item quote" data-item>
+        <p>
+          Uso IA también para explorar ideas, hacer mockups y prototipos con Lovable,
+          <mark>y siempre reviso el resultado.</mark>
+        </p>
+        <div class="sign" aria-hidden="true">
+          <span class="sign-text">Adriel</span>
+          <svg class="sign-line" viewBox="0 0 600 70">
+            <mask id="qa-sweep" maskUnits="userSpaceOnUse" x="-10" y="-10" width="620" height="90">
+              <path class="sweep" d={rubrica.center} pathLength="1"></path>
+            </mask>
+            <path d={rubrica.shape} fill="currentColor" mask="url(#qa-sweep)"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud" aria-hidden="true">
+      <span class="hud-label">QA + IA</span>
+      <span class="progress"><i></i></span>
+      <span class="count" data-count>01 / 06</span>
+    </div>
   </div>
 </section>
 
 <style>
-  .head {
+  /* Sin JS o con "reducir movimiento": tira horizontal que se desliza a mano.
+     Con JS (data-pinned) la sección se queda fija y la tira avanza de derecha a izquierda con el scroll. */
+  .qa {
+    position: relative;
+    --p: 0;
+  }
+
+  .pin {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(64px, 10vw, 128px);
+  }
+
+  .qa[data-pinned] .pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    padding-block: var(--nav-h) 56px;
+  }
+
+  .qa:not([data-pinned]) .track {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  /* ---------- Curvas de nivel ---------- */
+  .topo {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 160%;
+    z-index: 0;
+    pointer-events: none;
+    transform: translate3d(calc(var(--p) * -30%), 0, 0);
+  }
+
+  .topo svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: rgba(243, 245, 238, 0.07);
+    stroke-width: 1;
+  }
+
+  .topo path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* ---------- Tira ---------- */
+  .track {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: clamp(56px, 8vw, 150px);
+    height: 100%;
+    padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2)) calc(50vw - min(280px, 41vw));
+    will-change: transform;
+  }
+
+  .qa[data-pinned] .track {
+    width: max-content;
+  }
+
+  .item {
+    --f: 1;
+    flex: none;
+    translate: 0 calc(var(--y, 0) * 1svh);
+  }
+
+  /* Lo que está lejos del centro se ve apagado y toma color al acercarse, como las fotos de la referencia. */
+  .qa[data-pinned] .item {
+    opacity: calc(0.28 + 0.72 * var(--f));
+    filter: saturate(var(--f));
+    scale: calc(0.94 + 0.06 * var(--f));
+  }
+
+  .bar {
+    display: block;
+    width: 44px;
+    height: 6px;
+    margin-bottom: 12px;
+    background: var(--lime);
+    transform: scaleX(var(--f));
+    transform-origin: left;
+  }
+
+  .cap {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  /* ---------- Intro ---------- */
+  .intro {
+    width: min(600px, 84vw);
+  }
+
+  .title {
     display: grid;
-    gap: 0;
-    margin-bottom: clamp(28px, 4vw, 44px);
+    margin-top: 12px;
+    font-family: var(--font-display);
+    font-size: clamp(52px, 6.4vw, 100px);
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .title .lime {
+    color: var(--lime);
   }
 
   .sub {
-    max-width: 62ch;
-    margin-top: 14px;
+    max-width: 46ch;
+    margin-top: 20px;
     color: var(--muted);
   }
 
   /* ---------- Comparación Figma vs. implementado ---------- */
+  .compare {
+    width: min(960px, 66vw);
+    --y: 5;
+  }
+
   .panels {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--gap);
   }
 
@@ -182,7 +337,7 @@ const steps: { n: string; t: string; d: string; logos: Logo[]; ai?: boolean }[] 
     container-type: inline-size;
     display: grid;
     place-items: center;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
     overflow: hidden;
     border: 1px solid var(--line);
     border-radius: 12px;
@@ -201,7 +356,7 @@ const steps: { n: string; t: string; d: string; logos: Logo[]; ai?: boolean }[] 
     width: 52%;
   }
 
-  .bar {
+  .bar-ui {
     display: block;
     border-radius: 99px;
     background: color-mix(in srgb, var(--fg) 34%, transparent);
@@ -237,7 +392,7 @@ const steps: { n: string; t: string; d: string; logos: Logo[]; ai?: boolean }[] 
     background: color-mix(in srgb, var(--fg) 5%, transparent);
   }
 
-  .btn {
+  .btn-ui {
     display: block;
     height: 6cqi;
     margin-top: 4cqi;
@@ -260,13 +415,13 @@ const steps: { n: string; t: string; d: string; logos: Logo[]; ai?: boolean }[] 
     outline-offset: 1.4cqi;
   }
 
-  .ann > .pin {
+  .ann > .pin-n {
     position: absolute;
     top: calc(-1.4cqi - 11px);
     right: calc(-1.4cqi - 11px);
   }
 
-  .pin {
+  .pin-n {
     display: inline-grid;
     place-items: center;
     flex: none;
@@ -295,28 +450,26 @@ const steps: { n: string; t: string; d: string; logos: Logo[]; ai?: boolean }[] 
     gap: 8px;
   }
 
-  /* ---------- Flujo ---------- */
-  .flow {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    margin-top: clamp(28px, 4vw, 44px);
-  }
-
-  .arrow {
-    display: none;
-    place-items: center;
-    color: var(--muted);
+  /* ---------- Pasos ---------- */
+  .steps {
+    display: flex;
+    align-items: center;
+    gap: clamp(40px, 5vw, 90px);
+    flex: none;
   }
 
   .step {
+    width: clamp(270px, 25vw, 370px);
+  }
+
+  .step-card {
     display: grid;
     align-content: start;
     gap: 6px;
-    padding: clamp(18px, 2vw, 24px);
+    padding: clamp(18px, 2vw, 26px);
   }
 
-  .step.ai {
+  .step.ai .step-card {
     border-color: var(--lime);
   }
 
@@ -329,7 +482,7 @@ const steps: { n: string; t: string; d: string; logos: Logo[]; ai?: boolean }[] 
 
   .num {
     font-family: var(--font-display);
-    font-size: 24px;
+    font-size: 44px;
     line-height: 1;
     color: var(--lime);
   }
@@ -351,7 +504,7 @@ const steps: { n: string; t: string; d: string; logos: Logo[]; ai?: boolean }[] 
     text-transform: uppercase;
   }
 
-  .step p {
+  .step-card p {
     color: var(--muted);
     font-size: 14px;
   }
@@ -402,66 +555,234 @@ const steps: { n: string; t: string; d: string; logos: Logo[]; ai?: boolean }[] 
     mask: var(--mask) center / contain no-repeat;
   }
 
-  .ai-line {
+  /* ---------- Frase final con resaltado y firma ---------- */
+  .quote {
+    width: min(560px, 82vw);
+    --y: -3;
+  }
+
+  .quote p {
+    font-size: clamp(24px, 2.4vw, 34px);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  /* Resaltador lima que se pasa sobre la frase al llegar al centro. */
+  .quote mark {
+    padding: 0 0.12em;
+    color: inherit;
+    background: linear-gradient(var(--lime), var(--lime)) left / 0% 100% no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition:
+      background-size 0.7s var(--ease),
+      color 0.35s 0.15s;
+  }
+
+  .quote.on mark,
+  .qa:not([data-pinned]) .quote mark {
+    background-size: 100% 100%;
+    color: var(--lime-ink);
+  }
+
+  .sign {
+    position: relative;
+    width: max-content;
     margin-top: 18px;
-    font-size: 14px;
+    rotate: -5deg;
+    color: var(--lime);
+    /* la firma se escribe a medida que la frase llega al centro */
+    --w: calc(min(1, var(--f) * 1.25) * 115%);
+    --u: max(0, calc((var(--f) - 0.7) / 0.3));
+  }
+
+  .sign-text {
+    display: block;
+    padding: 0.3em 0.4em 0.16em;
+    font-family: var(--font-sign);
+    font-size: clamp(76px, 7vw, 108px);
+    line-height: 1;
+    white-space: nowrap;
+    -webkit-text-stroke: 0.011em currentColor;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--w) - 15%), transparent var(--w));
+    mask-image: linear-gradient(90deg, #000 calc(var(--w) - 15%), transparent var(--w));
+  }
+
+  .sign-line {
+    position: absolute;
+    left: 9%;
+    top: 64%;
+    width: 94%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .sign-line .sweep {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 26;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--u));
+  }
+
+  /* ---------- Progreso ---------- */
+  .hud {
+    display: none;
+  }
+
+  .qa[data-pinned] .hud {
+    position: absolute;
+    z-index: 2;
+    left: max(var(--gutter), calc((100vw - var(--max)) / 2));
+    right: max(var(--gutter), calc((100vw - var(--max)) / 2));
+    bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
     color: var(--muted);
   }
 
-  @media (min-width: 640px) {
+  .progress {
+    position: relative;
+    flex: 1;
+    height: 2px;
+    background: var(--line);
+    overflow: hidden;
+  }
+
+  .progress i {
+    position: absolute;
+    inset: 0;
+    background: var(--lime);
+    transform: scaleX(var(--p));
+    transform-origin: left;
+  }
+
+  .count {
+    font-variant-numeric: tabular-nums;
+    color: var(--fg);
+  }
+
+  /* ---------- Celular ---------- */
+  @media (max-width: 759px) {
+    .track {
+      gap: 14vw;
+    }
+
+    .item {
+      translate: 0 calc(var(--y, 0) * 0.4svh);
+    }
+
+    .compare {
+      width: 86vw;
+    }
+
     .panels {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .flow {
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
-      gap: 10px;
-    }
-
-    .arrow {
-      display: grid;
-    }
-  }
-
-  @media (max-width: 639px) {
-    .ui {
-      width: 64%;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .head {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-      grid-template-areas: 'label label' 'title sub';
-      align-items: end;
-      column-gap: clamp(32px, 5vw, 72px);
-    }
-
-    .head .label {
-      grid-area: label;
-    }
-
-    .head .h-section {
-      grid-area: title;
-    }
-
-    .head .sub {
-      grid-area: sub;
-      margin-top: 0;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .screen {
       aspect-ratio: 2 / 1;
     }
 
-    .flow {
-      gap: 14px;
+    .ui {
+      width: 60%;
+    }
+
+    .step {
+      width: 74vw;
+    }
+
+    .hud-label {
+      display: none;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .logo {
+    .logo,
+    .quote mark {
       transition: none;
     }
   }
 </style>
+
+<script>
+  const sec = document.querySelector<HTMLElement>('[data-qa]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (sec && !reduce) {
+    const pin = sec.querySelector<HTMLElement>('[data-pin]')!;
+    const track = sec.querySelector<HTMLElement>('[data-track]')!;
+    const items = Array.from(sec.querySelectorAll<HTMLElement>('[data-item]'));
+    const count = sec.querySelector<HTMLElement>('[data-count]');
+    const total = String(items.length).padStart(2, '0');
+    const clamp = (v: number) => Math.min(1, Math.max(0, v));
+
+    sec.dataset.pinned = '';
+    let vw = 0;
+    let max = 0;
+    let centers: number[] = [];
+
+    const update = () => {
+      const r = sec.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > innerHeight + 50) return;
+      const travel = sec.offsetHeight - pin.offsetHeight;
+      const p = travel > 0 ? clamp(-r.top / travel) : 0;
+      const x = p * max;
+      track.style.transform = `translate3d(${-x}px, 0, 0)`;
+      sec.style.setProperty('--p', p.toFixed(4));
+
+      let best = 0;
+      let bestD = Infinity;
+      items.forEach((el, i) => {
+        const d = Math.abs(centers[i] - x - vw / 2);
+        // Zona central a pleno color; se apaga al alejarse.
+        let f = clamp(1 - (d - vw * 0.22) / (vw * 0.42));
+        f = f * f * (3 - 2 * f);
+        el.style.setProperty('--f', f.toFixed(3));
+        el.classList.toggle('on', f > 0.6);
+        if (d < bestD) {
+          bestD = d;
+          best = i;
+        }
+      });
+      if (count) count.textContent = `${String(best + 1).padStart(2, '0')} / ${total}`;
+    };
+
+    const measure = () => {
+      vw = document.documentElement.clientWidth;
+      track.style.transform = 'none';
+      const base = track.getBoundingClientRect().left;
+      centers = items.map((el) => {
+        const b = el.getBoundingClientRect();
+        return b.left - base + b.width / 2;
+      });
+      max = Math.max(0, track.offsetWidth - vw);
+      // 1 px de scroll vertical = 1 px de avance horizontal
+      sec.style.height = `${pin.offsetHeight + max}px`;
+      update();
+    };
+
+    let ticking = false;
+    addEventListener(
+      'scroll',
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          update();
+          ticking = false;
+        });
+      },
+      { passive: true },
+    );
+    addEventListener('resize', measure);
+    document.fonts?.ready.then(measure);
+    measure();
+  }
+</script>

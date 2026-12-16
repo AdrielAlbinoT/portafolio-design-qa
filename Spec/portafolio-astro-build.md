@@ -58,6 +58,11 @@ src/
     config.ts
     projects/        (un archivo .md o .json por proyecto)
     experience/      (un archivo por empleo)
+  data/
+    tools.ts         (herramientas: hero, Sobre mí y franja del footer)
+    contact.ts       (WhatsApp, correo y redes: Contacto y footer)
+  lib/
+    drawing.ts       (curvas de nivel y rúbrica de la firma, generadas en el build)
   layouts/
     Base.astro
   pages/
@@ -157,7 +162,7 @@ Usar `grid-template-columns: repeat(12, minmax(0, 1fr))` donde haga falta. Usar 
 - Meta viewport con `viewport-fit=cover`.
 - Open Graph con título, descripción e imagen de la composición del hero.
 - Favicon en `public/favicon.png` (y `apple-touch-icon.png`): isotipo circular de Adriel en blanco dentro de un círculo negro, legible en modo claro y oscuro.
-- Renderiza `SmokeBg`, `Nav` y el `<main>` con las secciones en este orden: Hero, tira lima, Sobre mí, Experiencia, QA, Proyectos, Contacto. Después `Footer`.
+- Renderiza `SmokeBg`, `Nav` y el `<main>` con las secciones en este orden: Hero, tira lima, Sobre mí, Experiencia, Proyectos, QA, Contacto. Después `Footer`.
 
 ---
 
@@ -174,7 +179,7 @@ Usar `grid-template-columns: repeat(12, minmax(0, 1fr))` donde haga falta. Usar 
 
 **Contenido en MD y más**
 - Izquierda: "ADRIEL" en Anton, enlace a `#inicio`.
-- Centro: Inicio, Sobre mí, Experiencia, QA, Proyectos, Contacto.
+- Centro: Inicio, Sobre mí, Experiencia, Proyectos, QA, Contacto.
 - Derecha: botón "Hablemos" en fondo `--lime` con texto `--lime-ink`, enlace a `#contacto`.
 
 **Contenido en XS y SM**
@@ -332,18 +337,24 @@ Título: "Qué hago". Seis tarjetas en `--surface`: tres columnas en LG, dos en 
 
 ## 12. Sección QA + IA (`Qa.astro`)
 
-Sección propia, entre Experiencia y Proyectos. Corta (máximo una pantalla de alto en escritorio, ~790 px de contenido): posiciona el perfil mixto diseño + QA + IA como diferencial. Brief de origen: `seccion-qa-ia.md`.
+Sección propia, **después de Proyectos**: posiciona el perfil mixto diseño + QA + IA como diferencial. Brief de origen: `seccion-qa-ia.md`.
 
-**Cabecera**: etiqueta "QA + IA" (`.label`), título "Diseño que llega probado" (`.h-section`) y subtítulo en `--muted`: "Comparo lo diseñado con lo implementado, detecto lo que se rompe y uso IA para trabajar más rápido, revisando cada resultado." En ≥1024 px el subtítulo va a la derecha del título.
+**Tira horizontal (inspirada en la sección de fotos de landonorris.com):** la sección se queda fija y, al bajar con el scroll, el contenido avanza de derecha a izquierda (1 px de scroll vertical = 1 px de avance). El script mide la tira y le da a la sección el alto necesario. Orden de la tira: cabecera → comparación Figma vs. implementado → pasos 01, 02 y 03 (a distintas alturas) → frase final con resaltado y firma.
+- Lo que está lejos del centro se ve apagado (menos opacidad, sin color y un poco más chico) y toma color al llegar al centro. Cada pieza lleva una barrita lima arriba que crece al enfocarla.
+- Fondo con curvas de nivel (mismo estilo que el hero) que se desplazan más lento que la tira.
+- Abajo: "QA + IA", barra de progreso lima y contador "01 / 06" de la pieza que está en el centro.
+- Frase final: "Uso IA también para explorar ideas, hacer mockups y prototipos con Lovable, y siempre reviso el resultado." La parte "y siempre reviso el resultado." se resalta en lima al llegar al centro, y debajo se escribe la firma "Adriel" (Hurricane, con rúbrica) a medida que se acerca.
+- Celular: el mismo movimiento; las tarjetas de la comparación se apilan y las piezas ocupan entre 74 y 86 % del ancho.
+- Sin JS o con "reducir movimiento": la sección no se fija y la tira se desliza a mano (scroll horizontal), con todo a pleno color.
 
-**Comparación Figma vs. implementado** (bloque principal): dos tarjetas lado a lado desde 640 px (apiladas en móvil). Izquierda "Diseño en Figma" (con logo de Figma), derecha "Implementado". Cada una contiene un `.screen` (16:9; 2:1 en ≥1024 px) con un mockup esquemático en HTML/CSS (barras, dos campos y un botón, sin texto legible). En el implementado, dos anotaciones con contorno punteado `--lime` y pin numerado: 1 sobre los campos, 2 sobre el botón. Leyenda: "1 Espaciado distinto al diseño" y "2 Botón con forma y color distintos". El `.screen` puede recibir una `<Image>` real con la misma proporción sin tocar el layout.
+**Cabecera**: etiqueta "QA + IA" (`.label`), título "Diseño que / llega probado" (Anton grande, la segunda línea en lima) y el subtítulo en `--muted`: "Comparo lo diseñado con lo implementado, detecto lo que se rompe y uso IA para trabajar más rápido, revisando cada resultado."
 
-**Flujo de 3 pasos** con flechas (3 columnas desde 640 px; apiladas y sin flechas en móvil):
+**Comparación Figma vs. implementado**: rótulo "Figma vs. implementado" y dos tarjetas lado a lado (apiladas en celular). Izquierda "Diseño en Figma" (con logo de Figma), derecha "Implementado". Cada una contiene un `.screen` (16:10; 2:1 en celular) con un mockup esquemático en HTML/CSS (barras, dos campos y un botón, sin texto legible). En el implementado, dos anotaciones con contorno punteado `--lime` y pin numerado: 1 sobre los campos, 2 sobre el botón. Leyenda: "1 Espaciado distinto al diseño" y "2 Botón con forma y color distintos". El `.screen` puede recibir una `<Image>` real con la misma proporción sin tocar el layout.
+
+**3 pasos**, cada uno en su tarjeta, a distintas alturas dentro de la tira:
 - **01 Detectar**: Casos, pruebas manuales y API. Logos: Figma, Postman.
 - **02 Documentar**: La IA ordena, yo reviso. Logos: Linear, Trello, Claude, ChatGPT, Gemini. Borde `--lime` y chip "IA".
 - **03 Verificar**: Regresión tras cada fix. Logo: Linear.
-
-**Línea final**: "Uso IA también para explorar ideas, hacer mockups y prototipos con Lovable, y siempre reviso el resultado."
 
 **Logos**: SVG de `simple-icons` (Figma, Postman, Linear, Trello, Claude, Gemini). ChatGPT no está en simple-icons: se usa el nudo extraído del ícono oficial (`src/assets/qa/chatgpt-glyph.webp`, servido en WebP con `getImage`) como máscara CSS. Cuadro de 30 px con glifo de 18 px, monocromo `--muted` (los de IA en `--lime`) y color de marca al pasar el cursor. Cada logo con `role="img"` y `aria-label`. Lovable no tiene logo en el proyecto: solo aparece en texto.
 
@@ -451,7 +462,18 @@ Color de caso (franja de 6px, nunca de fondo de texto): InvenSys verde, Festiva 
 
 ## 14. Contacto (`Contact.astro`) y pie (`Footer.astro`)
 
-**Diseño actual:** "Contacto" y "Escríbeme" se fusionaron en una sola sección. Columna izquierda: título "Trabajemos juntos", subtítulo "Si tienes una idea, una marca o un proyecto en mente, cuéntamelo." y los datos (correo, WhatsApp, Behance, Instagram) con íconos de copiar y abrir junto al valor, sin botón "Escríbeme". Columna derecha: una tarjeta "Escríbeme por WhatsApp" con un botón `--lime` "Abrir WhatsApp" que lleva a `https://wa.me/51955003641` con un mensaje inicial ya escrito, en una pestaña nueva. Ya no hay formulario ni `.env`. El pie quedó como una barra con copyright, enlaces y "Volver arriba". [PENDIENTE: tiempo de respuesta, que se quitó junto con el botón]
+**Diseño actual:** "Contacto" y "Escríbeme" se fusionaron en una sola sección. Columna izquierda: título "Trabajemos juntos", subtítulo "Si tienes una idea, una marca o un proyecto en mente, cuéntamelo." y los datos (correo, WhatsApp, Behance, Instagram) con íconos de copiar y abrir junto al valor, sin botón "Escríbeme". Columna derecha: una tarjeta "Escríbeme por WhatsApp" con un botón `--lime` "Abrir WhatsApp" que lleva a `https://wa.me/51955003641` con un mensaje inicial ya escrito, en una pestaña nueva. Ya no hay formulario ni `.env`. El pie se rediseñó (ver "Footer actual" abajo). Los datos de contacto y el enlace de WhatsApp viven en `src/data/contact.ts`, compartido con el footer. [PENDIENTE: tiempo de respuesta, que se quitó junto con el botón]
+
+### Footer actual (inspirado en el footer de landonorris.com)
+- Resplandor lima que sube desde el borde inferior de la página, detrás de un panel `--surface` con esquinas redondeadas y una pestaña curva en el centro del borde superior.
+- Curvas de nivel de fondo que se iluminan en lima bajo el cursor (solo con mouse).
+- Frase grande en Anton: "Hagamos **algo** / que se **note**." (las palabras en negrita, en lima). Al entrar el footer, cada palabra sube desde abajo y encima se escribe la firma "Adriel" (Hurricane con textura de plumón y rúbrica).
+- Avatar de Adriel al centro, que sube desde abajo a medida que el footer entra en pantalla, con el borde inferior difuminado. En pantallas bajas se achica para no tapar la frase.
+- Columna izquierda "Secciones" (Inicio, Sobre mí, Experiencia, Proyectos, QA y Contacto en lima) y columna derecha "Sígueme" (Behance, Instagram, WhatsApp, Correo). Enlaces en Anton en mayúsculas; al pasar el cursor el texto sube y entra una copia en lima.
+- Franja que se desplaza sin parar con las herramientas (ícono en gris + nombre), pasando detrás del avatar.
+- Botón lima "Escríbeme por WhatsApp ↗" al centro, sobre el avatar: abre `wa.me` con el mensaje inicial en una pestaña nueva. En celular va debajo de los enlaces.
+- Pie legal: "© 2026 Adriel Albino Tasayco. Todos los derechos reservados." y "Volver arriba ↑". En celular va debajo del avatar.
+- Con "reducir movimiento" todo aparece quieto y la franja no se mueve.
 
 Lo siguiente describe el diseño original.
 
@@ -578,8 +600,8 @@ Criterios:
 4. Construir `SmokeBg` y `Nav` con sus comportamientos.
 5. Construir `Hero`, con el avatar, las filas de texto y las animaciones.
 6. Construir `About` y `Experience`.
-7. Construir `Qa` (QA + IA): comparación Figma vs. implementado y flujo de 3 pasos con logos.
-8. Construir `Projects`, `ProjectCard` y `ProjectDialog`, con filtro, diálogo y marcadores de mockup.
+7. Construir `Projects`, `ProjectCard` y `ProjectDialog`, con filtro, diálogo y marcadores de mockup.
+8. Construir `Qa` (QA + IA): tira horizontal con la comparación Figma vs. implementado, los 3 pasos con logos y la frase final.
 9. Construir `Contact` (con el botón de WhatsApp) y `Footer`.
 10. Revisar responsive en todos los anchos de la sección 17.
 11. Revisar accesibilidad y rendimiento de las secciones 16 y 18.
